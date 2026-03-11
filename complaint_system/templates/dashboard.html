@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h2>My Complaints</h2>
+
+    <a href="/create/">Create New Complaint</a>
+    <br><br>
+
+    {% if complaints %}
+        <ul>
+            {% for complaint in complaints %}
+                <li>
+                    <strong>{{ complaint.title }}</strong><br>
+                    {{ complaint.description }}<br>
+                    Status: {{ complaint.status }}<br>
+                    Created: {{ complaint.created_at }}
+                </li>
+                <hr>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No complaints yet.</p>
+    {% endif %}
+
+    <br>
+    <a href="/logout/">Logout</a>
+</body>
+</html>
